@@ -14,62 +14,86 @@ if (navigator.clipboard) {
   });
 }
 
-const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
-
-// Keep word boundaries and the author's explicit line breaks in the headings.
-for (const heading of document.querySelectorAll('.section > h2')) {
-  let order = 0;
-  for (const node of Array.from(heading.childNodes)) {
-    if (node.nodeType !== Node.TEXT_NODE) continue;
-    const words = node.textContent.split(/(\s+)/).map(word => {
-      if (!word.trim()) return word;
-      const mask = document.createElement('span');
-      const text = document.createElement('span');
-      text.textContent = word;
-      mask.className = 'mask';
-      mask.style.setProperty('--order', order++);
-      mask.append(text);
-      return mask;
-    });
-    node.replaceWith(...words);
-  }
-}
-
-if ('IntersectionObserver' in window) {
-  const reveals = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      if (motion.matches) entry.target.classList.add('is-entering');
-      reveals.unobserve(entry.target);
-    }
-  }, { threshold: .04 });
-
-  const items = document.querySelectorAll('.section > h2, .section article, #about .split > div, #contact > p');
-  items.forEach(item => reveals.observe(item));
-}
-
-const metrics = document.querySelector('.metrics');
-const strip = document.createElement('div');
-const track = document.createElement('div');
-const repeat = metrics.cloneNode(true);
-repeat.setAttribute('aria-hidden', 'true');
-strip.className = 'metric-strip';
-track.className = 'metric-track';
-metrics.replaceWith(strip);
-strip.append(track);
-track.append(metrics, repeat);
-
 const menu = document.querySelector('.menu-panel');
-document.querySelector('.menu-toggle').addEventListener('click', () => menu.showModal());
-menu.addEventListener('click', (event) => {
-  if (event.target === menu || event.target.closest('.menu-dismiss, a')) menu.close();
+const toggle = document.querySelector('.menu-toggle');
+const menuAction = toggle.querySelector('.menu-action');
+const dock = document.querySelector('.menu-dock');
+
+function setMenuOpen(open) {
+  if (open === !menu.inert) return;
+  menu.inert = !open;
+  menuAction.textContent = open ? 'Close' : 'Menu';
+  toggle.setAttribute('aria-expanded', String(open));
+}
+
+toggle.addEventListener('click', () => setMenuOpen(menu.inert));
+menu.addEventListener('click', event => {
+  if (event.target.closest('a')) setMenuOpen(false);
+});
+document.addEventListener('pointerdown', event => {
+  if (!dock.contains(event.target)) setMenuOpen(false);
+});
+dock.addEventListener('focusout', event => {
+  if (!dock.contains(event.relatedTarget)) setMenuOpen(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !menu.inert) {
+    setMenuOpen(false);
+    toggle.focus();
+  }
 });
 
-const ring = document.querySelector('.scroll-ring');
-const label = 'Scroll down · Scroll down · ';
-for (let index = 0; index < label.length; index++) {
-  const glyph = document.createElement('span');
-  glyph.textContent = label[index];
-  glyph.style.transform = 'rotate(' + index * 360 / label.length + 'deg)';
-  ring.append(glyph);
+const locationLabel = document.querySelector('.menu-location');
+const destinations = Array.from(menu.querySelectorAll('a'), link => ({
+  section: document.querySelector(link.hash),
+  label: link.textContent.trim()
+}));
+
+function updateLocationLabel() {
+  const readingLine = window.innerHeight / 3;
+  let label = 'Homepage';
+  for (const destination of destinations) {
+    if (destination.section.getBoundingClientRect().top > readingLine) break;
+    label = destination.label;
+  }
+  // A short final section may never reach the reading line.
+  if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1) {
+    label = destinations[destinations.length - 1].label;
+  }
+  if (locationLabel.textContent !== label) locationLabel.textContent = label;
 }
+
+window.addEventListener('scroll', updateLocationLabel, { passive: true });
+window.addEventListener('resize', updateLocationLabel);
+window.addEventListener('pageshow', updateLocationLabel);
+updateLocationLabel();
+
+const projectVideos = [...document.querySelectorAll('.project-art video')];
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const visibleVideos = new Set();
+
+function playVisible(video) {
+  if (!visibleVideos.has(video) || reducedMotion.matches) return;
+  video.play().catch(() => {
+    // Native controls remain available when autoplay is blocked.
+  });
+}
+
+const playback = new IntersectionObserver(entries => {
+  for (const { target: video, isIntersecting } of entries) {
+    if (isIntersecting) {
+      visibleVideos.add(video);
+      playVisible(video);
+    } else {
+      visibleVideos.delete(video);
+      video.pause();
+    }
+  }
+});
+projectVideos.forEach(video => playback.observe(video));
+reducedMotion.addEventListener('change', () => {
+  for (const video of visibleVideos) {
+    if (reducedMotion.matches) video.pause();
+    else playVisible(video);
+  }
+});
