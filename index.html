@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Amal Shaji, AI engineer building applications from model to production.">
+<title>Amal Shaji | AI Engineer</title>
+<meta name="theme-color" content="#2dcbf3">
+<link rel="preload" href="fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=purple-skills">
+<script src="site.js?v=motion" defer></script>
+<script src="prisms.js?v=section-palette" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+  <a href="#top" class="brand" aria-label="Amal Shaji, home">amal<span>shaji.</span></a>
+  <button class="menu-toggle" type="button" aria-haspopup="dialog" aria-controls="menu">
+    <i aria-hidden="true"></i>Menu
+  </button>
+  <dialog id="menu" class="menu-panel" aria-label="Site menu">
+    <button class="menu-dismiss" type="button" aria-label="Close menu" autofocus>
+      <i aria-hidden="true"></i>
+      <span aria-hidden="true"><b>Menu</b><b>Close</b></span>
+    </button>
+    <nav aria-label="Main navigation">
+      <a href="#about" style="--order: 0">About</a>
+      <a href="#work" style="--order: 1">Work</a>
+      <a href="#case-studies" style="--order: 2">Case studies</a>
+      <a href="#skills" style="--order: 3">Skills</a>
+      <a href="#experience" style="--order: 4">Experience</a>
+      <a href="#contact" style="--order: 5">Contact</a>
+    </nav>
+  </dialog>
+  <a class="contact-link" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+</header>
+<main id="main">
+<section class="opening" aria-labelledby="hero-title">
+ <div class="hero">
+  <div class="intro-mark" aria-hidden="true"></div>
+  <div class="prisms" aria-hidden="true"></div>
+  <div class="wordmark">
+    <h1 id="hero-title">
+      <span><b>Big ideas.</b></span>
+      <span><b>Built with</b></span>
+      <span><b>AI.</b></span>
+    </h1>
+  </div>
+  <div class="wave">
+    <div class="ice" aria-hidden="true"></div>
+    <p class="profile-title">
+      <span>Amal Shaji</span>
+      <span>AI Engineer.</span>
+    </p>
+  </div>
+  <a class="work-preview" href="#work">
+    Selected work
+    <span class="preview-icon" aria-hidden="true">↗</span>
+  </a>
+  <a href="#about" class="scroll-link" aria-label="Scroll to About">
+    <span class="scroll-ring" aria-hidden="true"></span>
+    <span class="arrow" aria-hidden="true">↓</span>
+  </a>
+ </div>
+</section>
+<section id="about" class="section light-section peach" data-header-color="#ff9b46"><p class="label">About · Amal Shaji · AI Engineer</p><h2>From model<br>to production.</h2><div class="split"><div><p>I’m Amal Shaji, an AI engineer specializing in natural language processing (NLP), retrieval-augmented generation (RAG), and computer vision. I build end-to-end machine learning applications, from transformer fine-tuning and model inference to REST APIs and accessible React interfaces.</p><p>I collaborate with founders, product teams, and designers to develop minimum viable products (MVPs) and redesign existing applications.</p></div><div><h3>Areas of expertise</h3><ul class="tags"><li>Natural language processing (NLP) and transformer fine-tuning</li><li>Retrieval-augmented generation (RAG) and vector search</li><li>Model inference and serving with ONNX, NVIDIA Triton, and Docker</li><li>Machine learning application development with Python, FastAPI, and React</li></ul></div></div><ul class="metrics"><li><strong>2+</strong>Years of experience</li><li><strong>4</strong>Featured projects</li><li><strong>12+</strong>Technologies</li></ul></section><section id="work" class="section light-section teal" data-header-color="#20e6ca"><p class="label">Portfolio</p><h2>Selected work.</h2><div class="project-grid"><article class="project"><div><p class="label">Full-stack · business finance</p><h3>Kanakku</h3><a class="action" href="https://github.com/amalshaaji/Kanakku">View on GitHub ↗</a></div><div><p class="lead">Manages invoicing, payments, and financial reporting for business workspaces.</p><p>Built a multi-tenant ERP with Django and PostgreSQL, including role-based teams, customer and catalog management, GST invoices, PDF downloads, and payment tracking. Added interactive workflows with HTMX and deployed the application on AWS.</p><ul class="tags"><li>Python</li><li>Django</li><li>PostgreSQL</li><li>HTMX</li><li>Tailwind CSS</li><li>AWS</li></ul></div></article>
+<article class="project"><div><p class="label">AI compliance · NLP · RAG</p><h3>KlarKI, EU AI Act & GDPR Compliance Auditor</h3><a class="action" href="https://github.com/amalshaaji/KlarKI-EU-AI-Act-compliance-auditor">View on GitHub ↗</a></div><div><p class="lead">Audits AI policy documents against EU AI Act and GDPR requirements within the user’s network.</p><p>Built an Annex III risk classification and document audit pipeline using fine-tuned German BERT, spaCy named entity recognition (NER), ChromaDB retrieval, and a local large language model (LLM). The PDF report includes per-article scores, gaps, and recommendations.</p><ul class="tags"><li>Python</li><li>FastAPI</li><li>BERT</li><li>spaCy</li><li>ChromaDB</li><li>Ollama</li><li>Triton / ONNX</li><li>React</li><li>TypeScript</li><li>Docker</li></ul></div></article>
+<article class="project"><div><p class="label">NLP · machine learning</p><h3>EmoTract, NLP Framework</h3></div><div><p class="lead">Classifies text across 28 emotion categories in real time.</p><p>Implemented multi-label text classification with BERT and RoBERTa. Integrated model inference into a full-stack Django and React application and containerized it with Docker.</p><ul class="tags"><li>Django</li><li>React</li><li>TypeScript</li><li>BERT</li><li>Docker</li></ul></div></article>
+<article class="project"><div><p class="label">Computer vision</p><h3>Smart Aerial Vision</h3><a class="action" href="https://github.com/amalshaaji/smart-aerial-vision">View on GitHub ↗</a></div><div><p class="lead">Detects road objects in aerial imagery and tracks them across video frames.</p><p>Built an object detection and multi-object tracking pipeline for the 10 VisDrone2019 classes. Developed a Streamlit dashboard to review traffic analytics.</p><ul class="tags"><li>Python</li><li>PyTorch</li><li>Ultralytics</li><li>OpenCV</li><li>SAHI</li><li>Streamlit</li><li>ONNX</li></ul></div></article></div></section><section id="case-studies" class="section light-section butter" data-header-color="#ffe52e"><p class="label">Implementation</p><h2>Case studies.</h2><div class="split"><article><h3>KlarKI</h3><dl><dt>Problem</dt><dd>Review AI policy documents against EU AI Act and GDPR requirements while keeping the documents on the user’s own network.</dd><dt>Approach</dt><dd>Classify the system’s Annex III risk tier. Process policy text with fine-tuned German BERT and spaCy, retrieve relevant requirements from ChromaDB, and use a local LLM for retrieval-augmented review.</dd><dt>Output</dt><dd>Generate a PDF with per-article compliance scores, identified gaps, and recommendations for review.</dd></dl><a class="action" href="https://github.com/amalshaaji/KlarKI-EU-AI-Act-compliance-auditor">View source ↗</a></article>
+<article><h3>Smart Aerial Vision</h3><dl><dt>Problem</dt><dd>Identify road objects in aerial imagery and follow their movement through video to support traffic analysis.</dd><dt>Approach</dt><dd>Use object detection to identify the 10 VisDrone2019 classes and multi-object tracking to follow individual detections across video frames.</dd><dt>Output</dt><dd>Present detection and tracking results in a Streamlit dashboard for traffic analysis.</dd></dl><a class="action" href="https://github.com/amalshaaji/smart-aerial-vision">View source ↗</a></article></div></section>
+<section id="skills" class="section ivory" data-header-color="#6025ff"><p class="label">Technical toolkit</p><h2>Skills.</h2><div class="skills"><article><h3>AI and machine learning</h3><ul class="tags"><li>Natural Language Processing (NLP)</li><li>Computer Vision</li><li>BERT / RoBERTa</li><li>Model Fine-Tuning</li><li>Named Entity Recognition (NER)</li><li>Object Detection &amp; Tracking</li><li>Regression &amp; Classification</li></ul></article>
+<article><h3>LLMs and retrieval</h3><ul class="tags"><li>Retrieval-Augmented Generation (RAG)</li><li>Local Large Language Models (Ollama)</li><li>ChromaDB</li><li>Text Embeddings</li><li>Prompt Engineering</li></ul></article>
+<article><h3>ML frameworks</h3><ul class="tags"><li>PyTorch</li><li>scikit-learn</li><li>spaCy</li><li>Ultralytics</li><li>OpenCV</li><li>SAHI</li><li>Pandas</li></ul></article>
+<article><h3>Backend Development and APIs</h3><ul class="tags"><li>Python</li><li>FastAPI</li><li>Django</li><li>Node.js</li><li>Express.js</li><li>RESTful APIs</li><li>SQL</li><li>MongoDB</li></ul></article>
+<article><h3>Frontend Development</h3><ul class="tags"><li>React</li><li>TypeScript</li><li>JavaScript ES6+</li><li>HTML5 &amp; CSS3</li><li>Tailwind CSS</li><li>Streamlit</li><li>Recharts</li></ul></article>
+<article><h3>MLOps and Model Deployment</h3><ul class="tags"><li>Docker</li><li>ONNX</li><li>NVIDIA Triton</li><li>Git &amp; Version Control</li><li>Performance Tuning</li></ul></article></div></section>
+<section id="experience" class="section light-section coral" data-header-color="#ff7662"><p class="label">Career</p><h2>Experience.</h2><div class="split"><article><p class="label">Dec 2025 to Sep 2026 · Full-time · On-site</p><h3>Associate Software Engineer</h3><p>Mousepoint Innovations</p><ul class="tags"><li>Python</li><li>SQL</li></ul></article>
+<article><p class="label">Feb 2024 to Mar 2025 · Full-time · Hybrid</p><h3>Internship Trainee</h3><p>Luminar Technolab</p><ul class="tags"><li>IT Infrastructure</li><li>Infrastructure Tech</li></ul></article></div><article class="education"><p class="label">Education · Feb 2026</p><h3>Amrita Vishwa Vidyapeetham</h3><p class="lead">Bachelor of Computer Application, AI &amp; Data Science</p><p>Pursuing a Bachelor of Computer Application in AI &amp; Data Science, with coursework in machine learning, data analytics, and MERN stack development. Practical work includes full-stack applications, REST API development, and secure authentication.</p></article></section><section id="contact" class="section light-section powder" data-header-color="#48bcff"><p class="label">Contact</p><h2>Let’s talk.</h2><p>I’m available for full-time AI Engineer and Machine Learning Engineer roles and welcome inquiries about AI application development.</p><a class="email" href="mailto:amalshaji.connect@gmail.com">amalshaji.connect@gmail.com</a><div class="contact-links"><button type="button" id="copy" hidden>Copy email</button><a href="https://www.linkedin.com/in/amalshaji1/">LinkedIn ↗</a><a href="https://wa.me/917594023452">WhatsApp ↗</a></div><p id="copy-status" role="status"></p></section>
+</main>
+<footer><span>© 2026 Amal Shaji</span><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
